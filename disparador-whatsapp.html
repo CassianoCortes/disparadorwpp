@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disparador WhatsApp — Create.cc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --paper: #fbfaf6;
+    --ink: #1a1a1a;
+    --ink-soft: #5a5a5a;
+    --line: #d8d2c4;
+    --accent: #1d8348;
+    --accent-dark: #145a30;
+    --terra: #c14d2e;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 32px 20px;
+    min-height: 100vh;
+  }
+  
+  .container { max-width: 880px; margin: 0 auto; }
+  
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  
+  h1 em { color: var(--terra); font-style: italic; }
+  
+  .tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .panel-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .panel-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--terra);
+  }
+  
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    color: var(--ink);
+  }
+  
+  textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  
+  textarea.msg { min-height: 140px; }
+  textarea.leads { min-height: 160px; }
+  
+  .helper {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  
+  .helper code {
+    background: var(--bg);
+    padding: 2px 5px;
+    border: 1px solid var(--line);
+  }
+  
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  
+  button.primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  
+  button.primary:hover { background: var(--terra); }
+  
+  button.secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  
+  button.secondary:hover { background: var(--ink); color: var(--paper); }
+  
+  .stats-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .stats-bar .label { color: rgba(255,255,255,0.55); margin-right: 8px; }
+  .stats-bar strong { color: var(--paper); }
+  
+  .leads-list {
+    border: 1px solid var(--ink);
+    border-top: none;
+  }
+  
+  .lead {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    transition: opacity 0.2s;
+  }
+  
+  .lead:last-child { border-bottom: none; }
+  .lead.sent { opacity: 0.45; background: var(--bg); }
+  
+  .lead-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--terra);
+  }
+  
+  .lead-body { min-width: 0; }
+  
+  .lead-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    word-break: break-word;
+  }
+  
+  .lead-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  
+  .lead-meta .niche {
+    background: var(--bg);
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+  }
+  
+  .preview-toggle {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    margin-top: 6px;
+  }
+  
+  .preview {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  
+  .preview.show { display: block; }
+  
+  .lead-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  
+  .send-btn {
+    background: var(--accent);
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  
+  .send-btn:hover { background: var(--accent-dark); }
+  
+  .mark-sent {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .mark-sent:hover { border-color: var(--ink); color: var(--ink); }
+  .lead.sent .mark-sent { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--paper);
+    border: 1px dashed var(--line);
+  }
+  
+  .error {
+    background: #fde7e2;
+    border: 1px solid var(--terra);
+    color: var(--terra);
+    padding: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  
+  .warn-banner {
+    background: #fef6e7;
+    border: 1px solid #d97706;
+    color: #92400e;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  
+  @media (max-width: 640px) {
+    body { padding: 20px 12px; }
+    h1 { font-size: 28px; }
+    .lead { grid-template-columns: 28px 1fr; }
+    .lead-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; margin-top: 4px; }
+    .lead-name { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Disparador <em>manual</em><br>WhatsApp</h1>
+  <div class="tagline">Create.cc · v1.0 · sem ban</div>
+</header>
+
+<div class="warn-banner">
+  ⚠ Cada link abre o WhatsApp Web com a mensagem pré-preenchida. Você revisa e clica enviar. <strong>Nada é enviado automaticamente</strong> — é assim que evita banimento.
+</div>
+
+<div class="panel">
+  <div class="panel-label">01 · Template da mensagem</div>
+  <textarea class="msg" id="msgTemplate">Oi {nome}, Cassiano aqui — desenvolvedor de site em Niterói.
+
+Trabalho com {nicho} que quer aparecer no Google e parar de depender só do Instagram pra captar cliente.
+
+Posso te mandar 3 exemplos do que faço, pra você decidir se faz sentido conversar? Leva 1 minuto pra olhar.</textarea>
+  <div class="helper">Variáveis disponíveis: <code>{nome}</code> e <code>{nicho}</code> · serão substituídas em cada lead</div>
+</div>
+
+<div class="panel">
+  <div class="panel-label">02 · Lista de leads</div>
+  <textarea class="leads" id="leadsInput" placeholder="Dra. Maria Souza | 21999998888 | dentistas
+Clínica DentVida | 21988887777 | dentistas
+João Silva Advocacia | 21977776666 | advogados"></textarea>
+  <div class="helper">Formato: <code>Nome | Telefone | Nicho</code> — um por linha · aceita também vírgula ou tabulação · DDD obrigatório · não precisa do +55</div>
+</div>
+
+<div class="actions">
+  <button class="primary" onclick="gerar()">Gerar links →</button>
+  <button class="secondary" onclick="limpar()">Limpar tudo</button>
+</div>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+let leadsData = [];
+let sentSet = new Set();
+
+function gerar() {
+  const template = document.getElementById('msgTemplate').value;
+  const raw = document.getElementById('leadsInput').value.trim();
+  const output = document.getElementById('output');
+  
+  if (!raw) {
+    output.innerHTML = '<div class="error">⚠ Cole pelo menos um lead no campo acima.</div>';
+    return;
+  }
+  
+  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+  leadsData = [];
+  sentSet.clear();
+  const errors = [];
+  
+  lines.forEach((line, idx) => {
+    const parts = line.split(/\s*[|,\t]\s*/).map(p => p.trim());
+    if (parts.length < 2) {
+      errors.push(`Linha ${idx + 1}: formato inválido — "${line.substring(0, 50)}"`);
+      return;
+    }
+    
+    const nome = parts[0];
+    let telRaw = parts[1].replace(/\D/g, '');
+    const nicho = parts[2] || 'profissionais';
+    
+    if (telRaw.length < 10 || telRaw.length > 13) {
+      errors.push(`Linha ${idx + 1}: telefone inválido — "${parts[1]}" (${telRaw.length} dígitos)`);
+      return;
+    }
+    
+    let telefone = telRaw;
+    if (!telefone.startsWith('55')) telefone = '55' + telefone;
+    
+    const mensagem = template
+      .replace(/\{nome\}/g, nome)
+      .replace(/\{nicho\}/g, nicho);
+    
+    leadsData.push({
+      idx: idx + 1,
+      nome,
+      telefone,
+      telefoneFormatado: formatPhone(telefone),
+      nicho,
+      mensagem,
+      link: `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`
+    });
+  });
+  
+  renderList(errors);
+}
+
+function formatPhone(tel) {
+  if (tel.length === 13) {
+    return `+${tel.slice(0,2)} ${tel.slice(2,4)} ${tel.slice(4,9)}-${tel.slice(9)}`;
+  }
+  if (tel.length === 12) {
+    return `+${tel.slice(0,2)} ${tel.slice(2,4)} ${tel.slice(4,8)}-${tel.slice(8)}`;
+  }
+  return tel;
+}
+
+function renderList(errors) {
+  const output = document.getElementById('output');
+  let html = '';
+  
+  if (errors && errors.length) {
+    html += '<div class="error">' + errors.map(e => '⚠ ' + escapeHtml(e)).join('<br>') + '</div>';
+  }
+  
+  if (leadsData.length === 0) {
+    if (!errors || !errors.length) html += '<div class="empty">Nenhum lead válido. Confira o formato.</div>';
+    output.innerHTML = html;
+    return;
+  }
+  
+  html += `
+    <div class="stats-bar">
+      <div><span class="label">TOTAL</span><strong>${leadsData.length}</strong></div>
+      <div><span class="label">ENVIADOS</span><strong>${sentSet.size}</strong></div>
+      <div><span class="label">RESTANTES</span><strong>${leadsData.length - sentSet.size}</strong></div>
+    </div>
+    <div class="leads-list">
+  `;
+  
+  leadsData.forEach((lead, i) => {
+    const isSent = sentSet.has(i);
+    html += `
+      <div class="lead ${isSent ? 'sent' : ''}" id="lead-${i}">
+        <div class="lead-num">${String(lead.idx).padStart(2, '0')}</div>
+        <div class="lead-body">
+          <div class="lead-name">${escapeHtml(lead.nome)}</div>
+          <div class="lead-meta">
+            <span>${lead.telefoneFormatado}</span>
+            <span class="niche">${escapeHtml(lead.nicho)}</span>
+          </div>
+          <button class="preview-toggle" onclick="togglePreview(${i})">ver mensagem ↓</button>
+          <div class="preview" id="preview-${i}">${escapeHtml(lead.mensagem)}</div>
+        </div>
+        <div class="lead-actions">
+          <a class="send-btn" href="${lead.link}" target="_blank" rel="noopener" onclick="markSent(${i})">Abrir WhatsApp →</a>
+          <button class="mark-sent" onclick="toggleSent(${i})">${isSent ? '✓ enviado' : 'marcar enviado'}</button>
+        </div>
+      </div>
+    `;
+  });
+  
+  html += '</div>';
+  output.innerHTML = html;
+}
+
+function togglePreview(i) {
+  const el = document.getElementById('preview-' + i);
+  if (el) el.classList.toggle('show');
+}
+
+function markSent(i) {
+  sentSet.add(i);
+  setTimeout(() => renderList([]), 100);
+}
+
+function toggleSent(i) {
+  if (sentSet.has(i)) sentSet.delete(i);
+  else sentSet.add(i);
+  renderList([]);
+}
+
+function limpar() {
+  document.getElementById('leadsInput').value = '';
+  document.getElementById('output').innerHTML = '';
+  leadsData = [];
+  sentSet.clear();
+}
+
+function escapeHtml(text) {
+  const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+  return String(text).replace(/[&<>"']/g, m => map[m]);
+}
+</script>
+</body>
+</html>
